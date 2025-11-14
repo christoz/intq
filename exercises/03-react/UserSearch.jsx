@@ -4,18 +4,14 @@ import React, { useState, useEffect } from 'react';
 function UserSearch() {
     const [searchTerm, setSearchTerm] = useState('');
     const [pokemon, setPokemon] = useState([]);
-    const [hasError, setHasError] = useState(false);
 
 
     useEffect(() => {
-        const timer = setTimeout(() => {
+         setTimeout(() => {
             if (searchTerm.length > 0) {
                 fetch(`https://pokeapi.co/api/v2/pokmon/${searchTerm.toLowerCase()}`)
                     .then(res => res.json())
-                    .then(data => setPokemon([data])).catch(() => {
-                        setPokemon([])
-                        setHasError(true);
-                    });
+                    .then(data => setPokemon([data]))
             } else {
                 fetch('https://pokeapi.co/api/v2/pokemon?limit=10')
                     .then(res => res.json())
@@ -23,7 +19,7 @@ function UserSearch() {
             }
         }, 500);
 
-    }, [searchTerm]);
+    });
 
     
     const handleSearch = (e) => {
@@ -40,11 +36,11 @@ function UserSearch() {
                 onChange={handleSearch}
             />
             
-            {hasError && <p style={{ color: 'red' }}>Error fetching data. Please try again.</p>}
 
             <ul>
-                {pokemon.map((p, index) => (
-                    <li key={p.name || index}>
+                {pokemon.map((p) => (
+
+                    <li>
                         {p.name} {p.id && `(#${p.id})`}
                     </li>
                 ))}
@@ -52,6 +48,7 @@ function UserSearch() {
         </div>
     );
 }
+
 
 export default UserSearch;
 
